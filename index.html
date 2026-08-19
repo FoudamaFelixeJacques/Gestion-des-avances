@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="topbar">
+        <div class="brand">SS</div>
+        <div class="txt">
+            <div class="eyebrow">Samuel Shopping</div>
+            <h1>Avance en cours</h1>
+        </div>
+    </div>
+
+    <div class="compteur" id="compteur-avance">
+       
+    </div>
+
+    <div class="search">
+        <input type="text" id="input-recherche" placeholder="Rechercher un client...">
+    </div>
+    <div class="list" id="liste-clients">
+       
+    </div>
+
+    <div class="credit">Developpe par Ing FOUDAMA Felixe Jacques</div>
+
+    <button class="fab" id="btn-ajouter-client">+</button>
+
+    <div class="overlay" id="overlay-formulaire" style="display: none;">
+        <div class="formulaire">
+            <h2>Nouvelle Avance</h2>
+
+            <label for="">Nom du client</label>
+            <input type="text" id="input-nom" placeholder="Ex: Foudama Felixe">
+
+            <label for="">Telephone Whatsapp</label>
+            <input type="text" id="input-telephone" maxlength="12" inputmode="numeric" placeholder="Ex: 655552805">
+
+            <label for="">Article</label>
+            <input type="text" id="input-article-nom" placeholder="Ex: Chemise blanche">
+
+            <label for="">Prix de l'article</label>
+            <input type="text"  id="input-article-prix" inputmode="numeric" placeholder="Ex: 8 000F">
+
+            <button id="btn-ajouter-article">+ Ajouter un article</button>
+
+            <div id="liste-articles-temporaires"></div>
+
+            <label for="">Montant Avance (verse aujourdh'hui)</label>
+            <input type="text" id="input-montant-avance" inputmode="numeric" placeholder="Ex: 3 000F">
+
+            <label for="">Photo (facultatif)</label>
+            <input type="file"  id="input-photo" accept="image/*" capture="environment">
+            <img src="" alt="" id="apercu-photo" style="display: none; width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-top: 8px;">
+
+            <div class="btn-row">
+                <button id="btn-annuler">Annuler</button>
+                <button id="btn-valider">Valider</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay-fiche" style="display: none;">
+        <div class="formulaire">
+            <h2 id="fiche-nom-client"></h2>
+            <img src="" alt="" id="fiche-photo" style="display: none; width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 10px;">
+            <p id="fiche-telephone"></p>
+
+            <div id="fiche-articles"></div>
+
+            <p><strong>Montant total : </strong><span id="fiche-total-du"></span></p>
+            <p><strong>Reste a payer : </strong><span id="fiche-reste"></span></p>
+
+            <h3>Historique des versements</h3>
+            <div id="fiche-versements"></div>
+
+            <div class="btn-row">
+                <button id="btn-supprimer-fiche">Supprimer</button>
+                <button id="btn-modifier-fiche">Modifier</button>
+                <button id="btn-fermer-fiche">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay-edition" style="display: none;">
+        <div class="formulaire">
+            <h2>Modifier l'Avance</h2>
+
+            <label for="">Nom du client</label>
+            <input type="text" id="edit-nom">
+
+            <label for="">Telephone Whatsapp</label>
+            <input type="text" id="edit-telephone" inputmode="numeric">
+
+            <label for="">Ariticle</label>
+            <input type="text" id="edit-article-nom">
+
+            <label for="">Prix de l'article</label>
+            <input type="text" id="edit-article-prix" inputmode="numeric">
+
+            <button id="btn-ajouter-article-edition">+ Ajoutez cet article</button>
+            <div id="liste-articles-edition"></div>
+
+            <label for="">Nouveau versement</label>
+            <input type="text" id="edit-nouveau-versement" inputmode="numeric" placeholder="Ex: 3 000F">
+
+            <label for="">Photo</label>
+            <input type="file" id="edit-photo" accept="image/*" capture="environment">
+            <img src="" alt="" id="edit-apercu-photo" style="display: none; width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-top: 8px   ;">
+
+            <div class="btn-row">
+                <button id="btn-annuler-edition">Annuler</button>
+                <button id="btn-sauvegarder-edition">Sauverger</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay-confirmation" style="display: none;">
+        <div class="formulaire">
+            <h2>Avance enregistree !</h2>
+            <p>Envoyer la confirmation Whatsapp a ce client ?</p>
+
+            <div class="btn-row">
+                <button id="btn-passer-confirmation">Plus tard</button>
+                <button id="btn-envoyer-whatsapp">Envoyer</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if("serviceWorker" in navigator){
+            navigator.serviceWorker.register("service-worker.js");
+        }
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>

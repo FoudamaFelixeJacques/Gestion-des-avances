@@ -1,0 +1,502 @@
+/* ===== POLICES SYSTÈME (aucune connexion internet requise) ===== */
+/* Titres : une police serif classique, déjà présente sur Windows/Mac */
+/* Corps de texte : la police système par défaut de Windows */
+/* Montants/chiffres : une police à chasse fixe, déjà présente sur Windows */
+
+/* ===== VARIABLES DE COULEUR ===== */
+:root {
+  --ink: #1E2A45;
+  --ink-light: #46536B;
+  --paper: #F2ECDD;
+  --paper-raised: #FBF7EC;
+  --stamp-red: #A6362C;
+  --ledger-green: #3F6B4F;
+  --gold: #C9A227;
+  --line: #D8CFB4;
+  --police-titre: Georgia, 'Times New Roman', serif;
+  --police-texte: 'Segoe UI', Arial, sans-serif;
+  --police-chiffres: Consolas, 'Courier New', monospace;
+}
+
+/* ===== RESET DE BASE ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  font-family: var(--police-texte);
+  color: var(--ink);
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+  background: var(--ink);
+  color: var(--paper-raised);
+  padding: 24px 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar .brand {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.topbar .eyebrow {
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2px;
+  font-family: var(--police-titre);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  font-family: var(--police-titre);
+}
+
+/* ===== COMPTEUR ===== */
+.compteur {
+  padding: 14px 18px 0;
+  font-family: var(--police-titre);
+  font-size: 14px;
+  color: var(--ink-light);
+}
+
+/* ===== BARRE DE RECHERCHE ===== */
+.search {
+  padding: 12px 18px;
+}
+
+.search input {
+  width: 100%;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--ink-light);
+  font-family: var(--police-texte);
+}
+
+.search input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+/* ===== LISTE DES CLIENTS ===== */
+.list {
+  padding: 4px 14px 90px;
+}
+
+.client-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 8px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e4dcc4, #cfc4a0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--police-titre);
+  font-weight: 700;
+  color: var(--ink);
+  flex-shrink: 0;
+  border: 2px solid var(--paper-raised);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.client-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.client-info .name {
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.client-info .sub {
+  font-size: 12px;
+  color: var(--ink-light);
+  font-family: var(--police-chiffres);
+}
+
+/* ===== TAMPON DE STATUT ===== */
+.stamp {
+  font-family: var(--police-titre);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.1;
+  transform: rotate(-8deg);
+  flex-shrink: 0;
+  padding: 4px;
+}
+
+.stamp.en_retard {
+  color: var(--stamp-red);
+}
+
+.stamp.solde {
+  color: var(--ledger-green);
+}
+
+.stamp.en_cours {
+  color: #8A6D1F;
+}
+
+/* ===== BOUTON AJOUTER (FAB) ===== */
+.fab {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--stamp-red);
+  color: var(--paper-raised);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  box-shadow: 0 6px 14px rgba(166, 54, 44, .4);
+  cursor: pointer;
+}
+
+.fab:hover {
+  filter: brightness(1.1);
+}
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(30, 42, 69, 0.55);
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 10;
+}
+.formulaire {
+    background: var(--paper);
+    width: 100%;
+    max-width: 420px;
+    border-radius: 18px 18px 0 0;
+    padding: 22px 20px 26px;
+}
+.formulaire h2{
+    font-family: var(--police-titre);
+    margin: 0 0 16px;
+    font-size: 19px;
+    color: var(--ink);
+}
+.formulaire label{
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--ink-light);
+    margin: 12px 0 5px;
+    font-family: var(--police-titre);
+}
+.formulaire input{
+    width: 100%;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    color: var(--ink);
+    font-family: var(--police-chiffres);
+}
+.btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+.btn-row button{
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    font-family: var(--police-titre);
+    font-weight: 600;
+    font-size: 13px;
+    border: none;
+    cursor: pointer;
+}
+#btn-annuler{
+    background: transparent;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+}
+#btn-annuler:hover{
+    background: var(--stamp-red);
+    transition: 0.3s;
+}
+#btn-valider{
+    background: var(--ink);
+    color: var(--paper-raised);
+}
+#btn-valider:hover{
+    background-color: #0039be;
+    transition: 0.3s;
+}
+/* ===== FICHE CLIENT : CONTENU SCROLLABLE ===== */  
+#overlay-fiche .formulaire {  
+  max-height: 85vh;  
+  overflow-y: auto;  
+}  
+  
+#overlay-fiche .formulaire h2 {  
+  display: flex;  
+  align-items: center;  
+  gap: 10px;  
+}  
+  
+#fiche-photo, #edit-apercu-photo, #apercu-photo {  
+  border: 2px solid var(--paper-raised);  
+  box-shadow: 0 0 0 1px var(--line);  
+}  
+  
+#fiche-telephone {  
+  font-family: var(--police-chiffres);  
+  font-size: 13px;  
+  color: var(--ink-light);  
+  margin: -8px 0 16px;  
+}  
+  
+/* ===== REÇU DES ARTICLES ===== */  
+#fiche-articles {  
+  background: var(--paper-raised);  
+  border: 1px solid var(--line);  
+  border-radius: 8px;  
+  padding: 4px 12px;  
+  margin-bottom: 14px;  
+}  
+  
+#fiche-articles p {  
+  display: flex;  
+  justify-content: space-between;  
+  font-family: var(--police-chiffres);  
+  font-size: 12.5px;  
+  color: var(--ink);  
+  padding: 8px 0;  
+  margin: 0;  
+  border-bottom: 1px dotted var(--line);  
+}  
+  
+#fiche-articles p:last-child {  
+  border-bottom: none;  
+}  
+  
+/* ===== TOTAUX ===== */  
+.formulaire p {  
+  font-size: 13.5px;  
+  color: var(--ink);  
+  margin: 6px 0;  
+}  
+  
+.formulaire p strong {  
+  font-family: var(--police-titre);  
+  font-weight: 600;  
+  color: var(--ink-light);  
+  font-size: 12px;  
+  text-transform: uppercase;  
+  letter-spacing: .04em;  
+}  
+  
+.formulaire h3 {  
+  font-family: var(--police-titre);  
+  font-size: 13px;  
+  text-transform: uppercase;  
+  letter-spacing: .06em;  
+  color: var(--ink-light);  
+  margin: 18px 0 8px;  
+}  
+  
+/* ===== HISTORIQUE DES VERSEMENTS ===== */  
+.ligne-versement {  
+  display: flex;  
+  justify-content: space-between;  
+  align-items: center;  
+  background: var(--paper-raised);  
+  border-left: 3px solid var(--ledger-green);  
+  border-radius: 2px;  
+  padding: 8px 10px;  
+  margin-bottom: 6px;  
+  font-size: 12.5px;  
+  font-family: var(--police-chiffres);  
+  color: var(--ink);  
+}  
+  
+.btn-supprimer-versement {  
+  background: transparent;  
+  border: 1px solid var(--stamp-red);  
+  color: var(--stamp-red);  
+  border-radius: 6px;  
+  padding: 3px 9px;  
+  font-size: 11px;  
+  cursor: pointer;  
+  font-family: var(--police-texte);  
+}  
+  
+.btn-supprimer-versement:hover {  
+  background: var(--stamp-red);  
+  color: var(--paper-raised);  
+}  
+  
+/* ===== BOUTONS DE LA FICHE (Modifier/Supprimer/Fermer) ===== */  
+#btn-modifier-fiche {  
+  background: var(--ink);  
+  color: var(--paper-raised);  
+}  
+  
+#btn-supprimer-fiche {  
+  background: transparent;  
+  border: 1.5px solid var(--stamp-red);  
+  color: var(--stamp-red);  
+}  
+  
+#btn-fermer-fiche {  
+  background: transparent;  
+  border: 1.5px solid var(--ink);  
+  color: var(--ink);  
+}  
+  
+/* ===== CHAMP PHOTO ===== */  
+input[type="file"] {  
+  width: 100%;  
+  background: var(--paper-raised);  
+  border: 1.5px dashed var(--line);  
+  border-radius: 8px;  
+  padding: 10px 12px;  
+  font-size: 12px;  
+  color: var(--ink-light);  
+  font-family: var(--police-texte);  
+}  
+  
+/* ===== ÉCRAN DE CONFIRMATION WHATSAPP ===== */  
+#overlay-confirmation .formulaire p {  
+  margin-bottom: 4px;  
+}  
+  
+#btn-envoyer-whatsapp {  
+  background: var(--ledger-green);  
+  color: var(--paper-raised);  
+}  
+  
+#btn-passer-confirmation {  
+  background: transparent;  
+  border: 1.5px solid var(--ink);  
+  color: var(--ink);  
+}  
+  
+/* ==== Bouton "+ Ajouter cet article*/
+/* ===== BOUTON "+ AJOUTER CET ARTICLE" ===== */
+#btn-ajouter-article,
+#btn-ajouter-article-edition {
+  width: 100%;
+  background: transparent;
+  border: 1.5px dashed var(--gold);
+  color: #8A6D1F;
+  border-radius: 8px;
+  padding: 10px;
+  font-family: var(--police-titre);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+#btn-ajouter-article:hover,
+#btn-ajouter-article-edition:hover {
+  background: rgba(201, 162, 39, 0.1);
+}
+
+/* ===== LISTE DES ARTICLES AJOUTÉS (PUCES) ===== */
+#liste-articles-temporaires,
+#liste-articles-edition {
+  margin-top: 10px;
+}
+
+.article-chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+}
+
+.article-chip span {
+  font-family: var(--police-chiffres);
+  color: var(--ink);
+}
+
+.btn-retirer-article,
+.btn-retirer-article-edition {
+  background: transparent;
+  border: 1px solid var(--stamp-red);
+  color: var(--stamp-red);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: var(--police-texte);
+}
+
+.btn-retirer-article:hover,
+.btn-retirer-article-edition:hover {
+  background: var(--stamp-red);
+  color: var(--paper-raised);
+}
+
+/* ===== CRÉDIT DÉVELOPPEUR ===== */
+.credit {
+  text-align: center;
+  font-family: var(--police-titre);
+  font-size: 11px;
+  color: var(--ink-light);
+  opacity: 0.6;
+  padding: 20px 0 90px;
+  letter-spacing: .03em;
+}
+
